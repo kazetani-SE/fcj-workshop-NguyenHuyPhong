@@ -1,6 +1,6 @@
 ---
 title: "Event 2 - AWS Cloud Day and AI"
-date: 2026-11-29
+date: 2026-11-28
 weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
