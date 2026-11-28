@@ -1,7 +1,8 @@
-baseURL = "https://kazetani-SE.github.io/fcj-workshop-NguyenHuyPhong"
+baseURL = "https://kazetani-SE.github.io/fcj-workshop-NguyenHuyPhong/"
 relativeURLs = false
 canonifyURLs = false
-defaultContentLanguage = "vi"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
 
 # Change the default theme to be use when building the site with Hugo
 theme = "hugo-theme-learn"
