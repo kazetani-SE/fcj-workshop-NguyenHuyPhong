@@ -123,4 +123,4 @@ Tham dự trọn vẹn một ngày sự kiện với nhiều góc nhìn từ c�
 - [AWS Documentation – Security Best Practices in IAM (Temporary Credentials & Least Privilege)](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
 - [AWS Architecture Blog – Cost Optimization & Model Routing Strategies on Amazon Bedrock](https://aws.amazon.com/blogs/architecture/)
 
-![Event 2 Participation Photo](../../../static/images/4-event/event2.jpg)
+![Event 2 Participation Photo](/fcj-workshop-NguyenHuyPhong/images/4-event/event2.jpg)
