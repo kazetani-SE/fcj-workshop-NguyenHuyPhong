@@ -17,7 +17,7 @@ This article explains that design and the considerations involved in using **S3 
 
 > 📌 **Original post link:** [View the post on AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj) *(Note: The article is published in the internal First Cloud AI Journey community group)*
 
-![Screenshot of the post published in the Group](../images/3-blogs/blog3/blog3-post.png)
+![Screenshot of the post published in the Group](/fcj-workshop-NguyenHuyPhong/images/3-blog/blog3/blog3-post.png)
 
 ---
 
@@ -43,7 +43,7 @@ The backend no longer receives the entire file body in this direct-upload flow. 
 
 ### 2. Placing the Upload Flow in Project F's Context
 
-![S3 presigned upload flow: the browser requests a URL from EC2, uploads directly to S3, confirms the file, and stores metadata in RDS](../images/4-blogs/blog3/s3-presigned-upload-flow.png)
+![S3 presigned upload flow: the browser requests a URL from EC2, uploads directly to S3, confirms the file, and stores metadata in RDS](/fcj-workshop-NguyenHuyPhong/images/3-blog/blog3/s3-presigned-upload-flow.png)
 
 *A dedicated illustration for this blog, numbered to match the seven steps below. EC2 is used as an example host for the Spring Boot backend; this is not Project F's overall deployment diagram. With a backend running on ECS Fargate, the direct-upload principle remains similar, but the application uses an IAM Task Role instead of an EC2 Instance Profile.*
 

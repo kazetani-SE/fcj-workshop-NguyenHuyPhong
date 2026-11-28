@@ -42,7 +42,7 @@ Backend không phải tiếp nhận toàn bộ nội dung file trong luồng dir
 
 ### 2. Đặt luồng upload vào bối cảnh Project F
 
-![Luồng upload S3 bằng Pre-signed URL: browser xin URL từ EC2, upload trực tiếp lên S3, xác nhận file và lưu metadata vào RDS](../../../images/4-blogs/blog3/s3-presigned-upload-flow.png)
+![Luồng upload S3 bằng Pre-signed URL: browser xin URL từ EC2, upload trực tiếp lên S3, xác nhận file và lưu metadata vào RDS](/fcj-workshop-NguyenHuyPhong/images/3-blog/blog3/s3-presigned-upload-flow.png)
 
 *Sơ đồ minh họa riêng cho bài blog, đánh số theo bảy bước bên dưới. EC2 được dùng làm ví dụ nơi chạy backend Spring Boot; đây không phải sơ đồ triển khai tổng thể của Project F. Với backend chạy trên ECS Fargate, nguyên tắc upload trực tiếp vẫn tương tự nhưng ứng dụng sử dụng IAM Task Role thay cho EC2 Instance Profile.*
 
