@@ -25,9 +25,9 @@ Giải pháp chuẩn hóa quy trình làm việc cho 4 Ban chuyên môn (`HR`, `
 ### 3. Kiến trúc giải pháp
 Để giải quyết triệt để tình trạng dữ liệu phân tán qua các nhiệm kỳ, tắc nghẽn xử lý tệp hóa đơn/ấn phẩm dung lượng lớn và khối lượng tổng hợp khảo sát thủ công nặng nề trong ngân sách tối thiểu của một CLB sinh viên, **Project F** áp dụng kiến trúc **AWS Cloud-Native** tách biệt rõ 4 lớp chức năng: phân phối giao diện tại biên (**CloudFront + S3**), tách tải tệp nặng trực tiếp về kho lưu trữ (**S3 Pre-signed URL**), xử lý nghiệp vụ co giãn theo mùa cao điểm (**ECS Fargate Auto Scaling + Amazon RDS**), và tổng hợp thông tin tự động theo lượt gọi (**Amazon Bedrock** xuyên vùng tại Sydney). Toàn bộ hệ thống vận hành trên 2 Availability Zones (`ap-southeast-1a`, `ap-southeast-1b`) tại Region Singapore (`ap-southeast-1`) và được tự động hóa phát hành qua **GitHub Actions + AWS IAM OIDC**:
 
-![Project F AWS Cloud Architecture](/images/2-Proposal/project-f-architecture.png)
+![Project F AWS Cloud Architecture](../../static/images/2-Proposal/project-f-architecture.png)
 
-*(Bản vẽ kiến trúc gốc chuẩn AWS Icons: [project-f-architecture.xml](/attachments/project-f-architecture.xml) | Sản phẩm chạy thực tế: [https://d1tfb39o1ucbfq.cloudfront.net](https://d1tfb39o1ucbfq.cloudfront.net))*
+*(Bản vẽ kiến trúc gốc chuẩn AWS Icons: [project-f-architecture.xml](../../static/images/2-Proposal/project-f-architecture.xml) | Sản phẩm chạy thực tế: [https://d1tfb39o1ucbfq.cloudfront.net](https://d1tfb39o1ucbfq.cloudfront.net))*
 
 *Dịch vụ AWS sử dụng*  
 - *AWS WAF*: Bảo vệ lớp biên trước CloudFront (Rate-based rule 2,000 req/5 phút/IP + 4 bộ AWS Managed Rule Groups chống SQLi, XSS, Botnet).  
@@ -71,7 +71,7 @@ Dự án được thực hiện bởi nhóm 3 thành viên theo mô hình sở h
 
 ### 6. Ước tính ngân sách
 Có thể xem chi tiết bảng dự toán công khai trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=75880d1b64a6228dfacdbb4d2aae89d31dc4f24f)  
-Hoặc tải [tệp dữ liệu ước tính ngân sách (JSON)](/attachments/aws-pricing-calculator-estimate.json).
+Hoặc tải [budget estimation data file (JSON)](../../static/images/2-Proposal/aws-pricing-calculator-estimate.json).
 
 *Chi phí hạ tầng (Theo AWS Pricing Calculator tại `ap-southeast-1` & `ap-southeast-2` kèm Khấu trừ AWS Free Tier)*  
 - *AWS Fargate*: **13.27 USD/tháng** (Linux/x86, 1 task cơ sở `0.25 vCPU`, `1 GB RAM`, 730 giờ/tháng, 20 GB ephemeral storage miễn phí).  

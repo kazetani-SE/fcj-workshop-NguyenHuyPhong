@@ -25,9 +25,9 @@ The solution standardizes workflows for 4 specialized departments (`HR`, `PLAN`,
 ### 3. Solution Architecture
 To thoroughly resolve fragmented data across terms, bottlenecks in processing large-capacity receipt/publication files, and heavy manual survey synthesis workloads within the minimal budget of a student club, **Project F** applies an **AWS Cloud-Native** architecture clearly separating 4 functional layers: edge UI delivery (**CloudFront + S3**), offloading heavy file uploads directly to storage (**S3 Pre-signed URL**), elastic business processing during peak seasons (**ECS Fargate Auto Scaling + Amazon RDS**), and on-demand automated information synthesis (**Amazon Bedrock** cross-region in Sydney). The entire system operates across 2 Availability Zones (`ap-southeast-1a`, `ap-southeast-1b`) in the Singapore Region (`ap-southeast-1`) and has automated releases via **GitHub Actions + AWS IAM OIDC**:
 
-![Project F AWS Cloud Architecture](/images/2-Proposal/project-f-architecture.png)
+![Project F AWS Cloud Architecture](../../static/images/2-Proposal/project-f-architecture.png)
 
-*(Original architecture drawing with standard AWS Icons: [project-f-architecture.xml](/attachments/project-f-architecture.xml) | Live running product: [https://d1tfb39o1ucbfq.cloudfront.net](https://d1tfb39o1ucbfq.cloudfront.net))*
+*(Original AWS Icons architecture diagram: [project-f-architecture.xml](../../static/images/2-Proposal/project-f-architecture.xml) | Live deployment: [https://d1tfb39o1ucbfq.cloudfront.net](https://d1tfb39o1ucbfq.cloudfront.net))*
 
 *AWS Services Used*  
 - *AWS WAF*: Protects the edge layer in front of CloudFront (Rate-based rule 2,000 req/5 min/IP + 4 AWS Managed Rule Groups against SQLi, XSS, Botnet).  
@@ -71,7 +71,7 @@ The project is executed by a 3-member team following a dual ownership model (*Du
 
 ### 6. Budget Estimation
 View the detailed public estimate on [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=75880d1b64a6228dfacdbb4d2aae89d31dc4f24f)  
-Or download the [budget estimation data file (JSON)](/attachments/aws-pricing-calculator-estimate.json).
+Or download the [budget estimation data file (JSON)](../../static/images/2-Proposal/aws-pricing-calculator-estimate.json).
 
 *Infrastructure Costs (Per AWS Pricing Calculator in `ap-southeast-1` & `ap-southeast-2` with AWS Free Tier Deductions)*  
 - *AWS Fargate*: **13.27 USD/month** (Linux/x86, 1 baseline task `0.25 vCPU`, `1 GB RAM`, 730 hours/month, 20 GB free ephemeral storage).  
