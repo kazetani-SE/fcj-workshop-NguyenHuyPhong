@@ -28,6 +28,6 @@ Trong phần này, mình ghi lại quá trình học tập, thực hành lab và
 
 **Tuần 10:** [Hoàn thiện bài Blog về Load Balancing & Nginx, nghiên cứu viết Blog FinOps trên AWS và hoàn tất kiểm thử dự án nhóm](1.10-week10/)
 
-**Tuần 11:** [Nghiệm thu, hoàn thiện tài liệu kỹ thuật dự án nhóm và chuẩn bị báo cáo cuối kỳ](1.11-week11/)
+**Tuần 11:** [Tìm hiểu API Gateway, Step Functions, AWS X-Ray, nhóm dịch vụ Container (ECR, ECS, Fargate, EKS), tham gia sự kiện cộng đồng và hoàn thiện tài liệu dự án](1.11-week11/)
 
-**Tuần 12:** [Báo cáo tổng kết chương trình thực tập và hoàn thiện hồ sơ đánh giá](1.12-week12/)
+**Tuần 12:** [Tìm hiểu Infrastructure as Code (CloudFormation, AWS CDK), CI/CD (CodePipeline, CodeBuild), Amazon Bedrock, tham gia Demo Day và tổng kết báo cáo thực tập](1.12-week12/)

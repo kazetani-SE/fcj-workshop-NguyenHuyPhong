@@ -28,6 +28,6 @@ In this section, I document my learning process, hands-on lab practices, and pro
 
 **Week 10:** [Finalizing the Blog post on Load Balancing & Nginx, researching and writing the AWS FinOps Blog post, and completing group project testing](1.10-week10/)
 
-**Week 11:** [Conducting acceptance testing, finalizing technical documentation for the group project, and preparing the final report](1.11-week11/)
+**Week 11:** [Exploring API Gateway, Step Functions, AWS X-Ray, Container services (ECR, ECS, Fargate, EKS), attending a community event, and finalizing project documentation](1.11-week11/)
 
-**Week 12:** [Delivering the final internship wrap-up presentation and completing evaluation deliverables](1.12-week12/)
+**Week 12:** [Exploring Infrastructure as Code (CloudFormation, AWS CDK), CI/CD (CodePipeline, CodeBuild), Amazon Bedrock, attending Demo Day, and wrapping up the internship report](1.12-week12/)
