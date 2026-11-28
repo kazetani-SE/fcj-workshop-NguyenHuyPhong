@@ -1,0 +1,15 @@
+{{- $src := replaceRE `^\s+|\s+$` "" .Destination -}}
+{{- if not (or (strings.HasPrefix $src "http://") (strings.HasPrefix $src "https://") (strings.HasPrefix $src "//")
+(strings.HasPrefix $src "data:")) -}}
+{{- $clean := strings.TrimPrefix "/" $src -}}
+{{- $clean = replaceRE `^(\.\./|\./)*static/` "" $clean -}}
+{{- $clean = replaceRE `^(\.\./|\./)+images/` "images/" $clean -}}
+{{- if or (strings.HasPrefix $clean "images/") (strings.HasPrefix $src "/") -}}
+{{- $src = $clean | relURL -}}
+{{- else -}}
+{{- with .Page.Resources.GetMatch (strings.TrimPrefix "./" $clean) -}}
+{{- $src = .RelPermalink -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .Text }}" {{ with .Title }} title="{{ . }}" {{ end }} />
