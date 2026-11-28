@@ -1,44 +1,50 @@
 ---
 title: "Chia sẻ, đóng góp ý kiến"
-date: 2024-01-01
+date: 2026-11-29
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
->Tại đây bạn có thể tự do đóng góp ý kiến cá nhân về những trải nghiệm khi tham gia chương trình First Cloud AI Journey, giúp team FCAJ cải thiện những vấn đề còn thiếu sót dựa trên các hạng mục sau:
 
 ### Đánh giá chung
 
 **1. Môi trường làm việc**  
-Môi trường làm việc rất thân thiện và cởi mở. Các thành viên trong FCAJ luôn sẵn sàng hỗ trợ khi mình gặp khó khăn, kể cả ngoài giờ làm việc. Không gian làm việc gọn gàng, thoải mái, giúp mình tập trung tốt hơn. Tuy nhiên, mình nghĩ có thể bổ sung thêm một số buổi giao lưu hoặc team bonding để mọi người hiểu nhau hơn.
+Môi trường làm việc chuyên nghiệp, thoải mái và yên tĩnh, không bị ồn ào nên giúp mình dễ tập trung vào việc nghiên cứu, thực hành lab và xử lý công việc được giao.
 
 **2. Sự hỗ trợ của mentor / team admin**  
-Mentor hướng dẫn rất chi tiết, giải thích rõ ràng khi mình chưa hiểu và luôn khuyến khích mình đặt câu hỏi. Team admin hỗ trợ các thủ tục, tài liệu và tạo điều kiện để mình làm việc thuận lợi. Mình đánh giá cao việc mentor cho phép mình thử và tự xử lý vấn đề thay vì chỉ đưa đáp án.
+Mentor định hướng rõ ràng lộ trình học tập, chỉ ra thẳng thắn những chỗ mình làm chưa ổn và gợi ý các nguồn tài liệu sát với thực tế để tự tìm hiểu sâu hơn. Team admin cũng hỗ trợ kịp thời trong các vấn đề chung của chương trình.
 
 **3. Sự phù hợp giữa công việc và chuyên ngành học**  
-Công việc mình được giao phù hợp với kiến thức mình đã học ở trường, đồng thời mở rộng thêm những mảng mới mà mình chưa từng được tiếp cận. Nhờ vậy, mình vừa củng cố kiến thức nền tảng, vừa học thêm kỹ năng thực tế.
+Rất phù hợp với chuyên ngành Kỹ thuật phần mềm mình đang theo học, bởi kiến thức về Cloud và DevOps gắn liền trực tiếp với quá trình triển khai, vận hành và tối ưu hệ thống thực tế sau khi viết code.
 
 **4. Cơ hội học hỏi & phát triển kỹ năng**  
-Trong quá trình thực tập, mình học được nhiều kỹ năng mới như sử dụng công cụ quản lý dự án, kỹ năng làm việc nhóm, và cả cách giao tiếp chuyên nghiệp trong môi trường công ty. Mentor cũng chia sẻ nhiều kinh nghiệm thực tế giúp mình định hướng tốt hơn cho sự nghiệp.
+Chương trình giúp mình hệ thống hóa lại kiến thức từ nền tảng (mạng, bảo mật, máy chủ) đến kiến trúc hiện đại, rèn luyện thói quen đọc tài liệu chính thống và cách kiểm soát chi phí hạ tầng thay vì chỉ làm theo hướng dẫn có sẵn.
 
 **5. Văn hóa & tinh thần đồng đội**  
-Văn hóa công ty rất tích cực: mọi người tôn trọng lẫn nhau, làm việc nghiêm túc nhưng vẫn vui vẻ. Khi có dự án gấp, mọi người cùng nhau cố gắng, hỗ trợ không phân biệt vị trí. Điều này giúp mình cảm thấy mình là một phần của tập thể, dù chỉ là thực tập sinh.
+Không khí làm việc tôn trọng không gian cá nhân, mọi người đều tập trung vào phần việc của mình, không làm phiền nhau nhưng khi cần trao đổi kỹ thuật hay gặp vướng mắc thì vẫn luôn sẵn sàng hỗ trợ.
 
 **6. Chính sách / phúc lợi cho thực tập sinh**  
-Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về thời gian linh hoạt khi cần thiết. Ngoài ra, việc được tham gia các buổi đào tạo nội bộ là một điểm cộng lớn.
+Điểm cộng lớn nhất đối với mình là được tạo điều kiện tham gia trực tiếp các buổi workshop, tech talk và sự kiện chuyên đề của AWS và cộng đồng để cập nhật kiến thức mới và nghe chia sẻ từ các kỹ sư có kinh nghiệm.
 
+---
 
 ### Một số câu hỏi khác
-- Điều bạn **hài lòng nhất** trong thời gian thực tập?  
-- Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?  
-- Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?  
 
+- **Điều bạn hài lòng nhất trong thời gian thực tập?**  
+  Được tiếp cận môi trường làm việc thực tế, học theo lộ trình bài bản và có cơ hội tham dự các sự kiện chuyên sâu (như AWS Cloud Day and AI, Cloud Mastery, các buổi talkshow kỹ thuật) giúp mở rộng góc nhìn về kiến trúc hệ thống và AI trên Cloud.
+
+- **Điều bạn nghĩ chương trình cần cải thiện cho các thực tập sinh sau?**  
+  Cần minh bạch và rõ ràng hơn về tiêu chí xét duyệt lên văn phòng làm việc để thực tập sinh chủ động sắp xếp thời gian.
+
+- **Nếu giới thiệu cho bạn bè, bạn có khuyên họ thực tập ở đây không? Vì sao?**  
+  Có, đặc biệt với những bạn theo hướng Backend, System hoặc DevOps muốn xây dựng nền tảng Cloud vững chắc, rèn khả năng tự nghiên cứu và tiếp cận các bài toán triển khai thực tế.
+
+---
 
 ### Đề xuất & mong muốn
-- Bạn có đề xuất gì để cải thiện trải nghiệm trong kỳ thực tập?  
-- Bạn có muốn tiếp tục chương trình này trong tương lai?
-- Góp ý khác (tự do chia sẻ):
+
+- **Đề xuất cải thiện trải nghiệm kỳ thực tập:**  
+  Mình mong team tổ chức công bố rõ ràng các điều kiện và tiêu chí cụ thể để được duyệt lên văn phòng làm việc. Trong quá trình tham gia, việc đăng ký nhưng không được duyệt (mà chưa rõ tiêu chí cụ thể) gây ảnh hưởng khá nhiều đến việc sắp xếp lịch trình và kế hoạch cá nhân của mình.
+
+- **Mong muốn tiếp tục đồng hành trong tương lai:**  
+  Mình rất sẵn lòng tiếp tục tham gia các hoạt động cộng đồng, workshop chuyên đề hoặc các chương trình nâng cao tiếp theo của First Cloud AI Journey để trau dồi thêm kinh nghiệm thực tế.
