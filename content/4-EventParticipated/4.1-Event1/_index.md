@@ -86,4 +86,4 @@ Prior to this talkshow, my perspective on integrating AI into applications was f
 - [AWS Documentation – User Confirmation for Action Groups (Human-in-the-Loop)](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-action-confirm.html)
 - [AWS Documentation – Monitor Amazon Bedrock Agents with CloudWatch & Traces](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-monitoring.html)
 
-![Event 1 Participation Photo](../../../static/images/4-event/event1.jpg)
+![Event 1 Participation Photo](/fcj-workshop-NguyenHuyPhong/images/4-event/event1.jpg)
