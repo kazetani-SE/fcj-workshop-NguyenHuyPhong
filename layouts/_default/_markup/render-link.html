@@ -1,0 +1,11 @@
+{{- $href := replaceRE `^\s+|\s+$` "" .Destination -}}
+{{- if not (or (strings.HasPrefix $href "http://") (strings.HasPrefix $href "https://") (strings.HasPrefix $href "//")
+(strings.HasPrefix $href "#") (strings.HasPrefix $href "mailto:") (strings.HasPrefix $href "tel:")) -}}
+{{- $clean := strings.TrimPrefix "/" $href -}}
+{{- $clean = replaceRE `^(\.\./|\./)*static/` "" $clean -}}
+{{- $clean = replaceRE `^(\.\./|\./)+attachments/` "attachments/" $clean -}}
+{{- if or (strings.HasPrefix $clean "attachments/") (strings.HasPrefix $href "/") -}}
+{{- $href = $clean | relURL -}}
+{{- end -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}" {{ with .Title }} title="{{ . }}" {{ end }}>{{ .Text | safeHTML }}</a>
