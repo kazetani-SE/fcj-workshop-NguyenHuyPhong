@@ -1,59 +1,41 @@
 ---
 title: "Worklog Tuần 9"
-date: 2024-01-01
-weight: 1
+date: 2026-11-09
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+<style>
+table {
+  width: 100%;
+  table-layout: fixed;
+}
+th:nth-child(1), td:nth-child(1) { width: 7%; }
+th:nth-child(2), td:nth-child(2) { width: 53%; }
+th:nth-child(3), td:nth-child(3) { width: 12%; }
+th:nth-child(4), td:nth-child(4) { width: 12%; }
+th:nth-child(5), td:nth-child(5) { width: 16%; word-break: break-all; }
+</style>
 
 ### Mục tiêu tuần 9:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Tìm hiểu lý thuyết và thực hành các phương thức cân bằng tải (Load Balancing) kết hợp với Nginx để chuẩn bị nội dung cho Workshop.
+- Đẩy mạnh hoàn thiện các chức năng của dự án nhóm, rà soát và vá các lỗ hổng phát sinh khi deploy.
+- Hoàn thiện phần hình ảnh, sơ đồ và chỉnh sửa bản thảo cuối cùng cho bài Blog 1.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - **Tìm hiểu các phương thức Load Balancing:** <br>&emsp; + Nghiên cứu nguyên lý hoạt động của Load Balancer trên AWS (ALB, NLB) và các thuật toán phân tải phổ biến (Round Robin, Least Connections, IP Hash). <br>&emsp; + So sánh ưu, nhược điểm của từng phương thức khi áp dụng cho các loại ứng dụng khác nhau. | 09/11/2026 | 09/11/2026 | <https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html> |
+| 3 | - **Tìm hiểu Nginx & Thực hành Lab Load Balancing:** <br>&emsp; + Tìm hiểu cách cấu hình Nginx làm Reverse Proxy và Load Balancer. <br>&emsp; + Thực hành lab triển khai thử nghiệm các phương thức cân bằng tải đã học trên môi trường máy chủ ảo. | 10/11/2026 | 10/11/2026 | <https://nginx.org/en/docs/http/load_balancing.html> |
+| 4 | - **Code Project (Hoàn thiện & Vá lỗi deploy):** <br>&emsp; + Đẩy mạnh hoàn thành các tính năng còn lại của dự án nhóm. <br>&emsp; + Kiểm tra và vá các lỗ hổng cấu hình (Security Group, quyền IAM, biến môi trường) khi deploy lên AWS. | 11/11/2026 | 11/11/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html> |
+| 5 | - **Thực hành Lab cuối & Hoàn thiện Blog 1:** <br>&emsp; + Thực hành bài lab cuối cùng về cân bằng tải để ghi nhận đầy đủ kết quả và hình ảnh minh họa. <br>&emsp; + Hoàn thiện bản thảo bài Blog 1. | 12/11/2026 | 12/11/2026 | <https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html> |
+| 6 | - **Code Project (Tối ưu & Kiểm thử):** <br>&emsp; + Tiếp tục fix bug, tối ưu luồng xử lý và kiểm tra tính ổn định của dự án trên môi trường deploy. | 13/11/2026 | 13/11/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html> |
 
 ### Kết quả đạt được tuần 9:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- **Nắm được kỹ thuật cân bằng tải:** Hiểu rõ sự khác biệt giữa các thuật toán cân bằng tải, biết cách cấu hình Nginx làm Load Balancer.
+- **Nâng cao tính an toàn và hoàn thiện dự án:** Đã phát hiện và xử lý kịp thời các lỗ hổng cấu hình khi đưa ứng dụng lên môi trường AWS thực tế, giúp hệ thống vận hành ổn định hơn.
+- **Sẵn sàng nội dung Blog 1:** Bản thảo bài viết đầu tiên đã được chỉnh sửa hoàn chỉnh về cả nội dung kỹ thuật lẫn hình ảnh minh họa.
