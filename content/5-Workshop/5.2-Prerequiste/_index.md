@@ -1,29 +1,29 @@
 ---
-title: "Prerequisite"
+title: "Prerequisites"
 weight: 2
 chapter: false
 pre: "<b>5.2. </b>"
 ---
 
-In this section, we will start with the most critical prerequisite: **configuring permissions (Permissions & Policies) for your IAM User (Dev) account**, followed by selecting the proper Region on the AWS Console, setting up billing alerts (AWS Budgets), forking the source code repository, and preparing variables for GitHub Actions.
+In this part, we will start from the most important prerequisite which is **setting permissions (Permissions & Policies) for the IAM User (Dev) account**, then selecting the correct Region on the AWS Console, setting up cost alerts (AWS Budgets), downloading the source code to the device and preparing variables for GitHub Actions.
 
 ---
 
-## Step 1: Configure Permissions & Policies for the IAM User (Dev) Account
+## Step 1: Set permissions (Permissions & Policies) for IAM User (Dev) account
 
-Before you can create a billing budget or provision any AWS services, the **IAM User (Dev)** account you use for this workshop must be granted sufficient permissions to operate across the service groups of **Project F**:
+Before you can create an alert budget or initiate any AWS services, the **IAM User (Dev)** account you use for practice needs to be granted full permissions to operate on the **Project F** service groups:
 
-| Service Group | What do we use it for? |
+| Service group | What do we use it for? |
 |---|---|
-| **Networking & Database (`VPC`, `RDS`)** | Create a virtual network (VPC), divide into Public/Private Subnets, attach an S3 Gateway Endpoint, and provision a PostgreSQL database on Amazon RDS. |
-| **Containers & Load Balancer (`ECR`, `ECS`, `ALB`)** | Push Docker images to ECR, run the Spring Boot application on ECS Fargate (with Auto Scaling), and distribute traffic via ALB. |
-| **Storage & CDN (`S3`, `CloudFront`, `WAF`)** | Host the static React web app and store invoices/documents on S3, distribute content via CloudFront HTTPS, and block malicious requests with AWS WAF. |
-| **Authentication, Email & Secrets (`Cognito`, `SES`, `SSM`)** | Manage user authentication with Cognito, send password emails via SES, and securely store sensitive parameters (`DB_PASSWORD`, API keys) in SSM Parameter Store. |
-| **Monitoring, Cost & AI (`CloudWatch`, `SNS`, `Budgets`, `Bedrock`)** | View container logs on CloudWatch, receive email alerts via SNS, control spending with Budgets, and invoke AI models on Amazon Bedrock. |
+| **Network & Database (`VPC`, `RDS`)** | Create virtual network VPC, divide Public/Private Subnet, attach S3 Gateway Endpoint and initialize database PostgreSQL on Amazon RDS. |
+| **Container & Load Balancer (`ECR`, `ECS`, `ALB`)** | Push the Docker image to ECR, run the Spring Boot application on ECS Fargate (with Auto Scaling) and share the load via ALB. |
+| **Storage & CDN (`S3`, `CloudFront`, `WAF`)** | Save React static website and invoice/document files on S3, distribute via CloudFront HTTPS and block bad requests using AWS WAF. |
+| **Login, Email & Secret (`Cognito`, `SES`, `SSM`)** | Manage login accounts with Cognito, email passwords via SES and store sensitive variables (`DB_PASSWORD`, API keys) in SSM Parameter Store. |
+| **Monitoring, Costs & AI (`CloudWatch`, `SNS`, `Budgets`, `Bedrock`)** | View container logs on CloudWatch, receive email alerts on SNS, control budgets with Budgets and call models AI on Bedrock. |
 
 ### IAM permissions
 
-Attach the following IAM permission policy (for example, named `ProjectF-Workshop-Dev-Policy`) to your AWS user account to deploy and clean up resources in this workshop:
+Attach the following IAM permission policy (for example, name it `ProjectF-Workshop-Dev-Policy`) to your AWS user account to deploy and clean up resources in this workshop:
 
 ```json
 {
@@ -123,178 +123,178 @@ Attach the following IAM permission policy (for example, named `ProjectF-Worksho
 }
 ```
 
-[Learn more at AWS Service Authorization Reference](https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html)
+[Look up more at AWS Service Authorization Reference ](https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html)
 
 ---
 
-## Step 2: Set Up Billing Alerts (AWS Budgets)
+## Step 2: Set up budget alerts (AWS Budgets)
 
-Next, we will create a budget alert to monitor costs throughout the hands-on lab:
+Next, we'll create an alert budget to control costs throughout the practice:
 
-1. In the search bar at the top of the **AWS Management Console**, type **`budgets`** and select **`Budgets`** (or **Billing and Cost Management**).
+1. On the search bar in the top corner of **AWS Management Console**, type **`budgets`** and click **`Budgets`** (or service **Billing and Cost Management**).
 
-![Search for Budgets in the AWS Console search bar](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/01-budget-search.jpg)
+![Search for Budgets on the AWS Console search bar](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/01-budget-search.jpg)
 
-2. On the **Budgets** page, click the **`Create budget`** button in the top-right corner.
+2. On page **Budgets**, click the **`Create budget`** button in the upper right corner.
 
-![Click Create budget button](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/02-budget-create-btn.png)
+![Click the Create budget button](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/02-budget-create-btn.png)
 
-3. Under **Budget setup**:
-   - Select **`Use a template (simplified)`**.
+3. In section **Budget setup**:
+   - Select cell **`Use a template (simplified)`**.
    - Under **Templates**, select **`Monthly cost budget`**.
 
-![Select Monthly cost budget template](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/03-budget-setup.jpg)
+![Select the Monthly cost budget template](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/03-budget-setup.jpg)
 
-4. Under **Monthly cost budget - Template**, fill in the fields sequentially:
-   - **Budget name**: Enter `ProjectF-Monthly-Cap`
-   - **Enter your budgeted amount ($)**: Enter `77.00` (or your desired monthly budget limit, matching the estimated On-Demand threshold of `~$74.09/month`).
-   - **Email recipients**: Enter your email address (e.g., `event.fcode.sys@gmail.com`) to receive automated alerts when actual spend reaches 85%, 100%, or is forecasted to exceed 100%.
+4. In section **Monthly cost budget - Template**, fill in the following boxes one by one:
+   -  **Budget name**: Enter `ProjectF-Monthly-Cap`
+   -  **Enter your budgeted amount ($)**: Enter `77.00` (or your desired monthly budget limit, matching the estimate threshold On-Demand `~$74.09/tháng`).
+   -  **Email recipients**: Enter your email address (e.g. `event.fcode.sys@gmail.com`) to receive automatic alerts when actual costs reach 85%, 100%, or forecast exceeds 100%.
 
-![Fill in details for ProjectF-Monthly-Cap budget](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/04-budget-details.png)
+![Fill in the details for budget ProjectF-Monthly-Cap ](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/04-budget-details.png)
 
-5. Scroll down to the bottom of the page and click **`Create budget`** in the bottom-right corner to finish. Once created, the system displays a green banner **`Your budget ProjectF-Monthly-Cap has been created successfully`** with the status **`Healthy / OK`**.
+5. Scroll down to the bottom of the page and click the **`Create budget`** button in the lower right corner to complete. After creation, the system displays the green message **`Your budget ProjectF-Monthly-Cap has been created successfully`** with status **`Healthy / OK`**.
 
-![Successfully created ProjectF-Monthly-Cap budget alert](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/05-budget-created.png)
+![Initialization of alarm budget ProjectF-Monthly-Cap successfully](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/05-budget-created.png)
 
 ---
 
-## Step 3: Prepare Database Connection Tool and Fork the Source Repository
+## Step 3: Prepare tools to connect the Database and Fork the source code repository
 
-Because we use a **GitHub Actions CI/CD pipeline directly on your GitHub Fork**, the entire process of building `Java 21`, `Node.js 24`, packaging the `Docker image`, pushing to `Amazon ECR`, updating `ECS Fargate`, and syncing `S3 + CloudFront` is 100% automated by GitHub's cloud runners. Therefore, you are **not required** to install Docker, Java, Node.js, or AWS CLI on your local machine!
+Since we use the **GitHub Actions CI/CD flow right on your GitHub Fork**, the entire process of compiling `Java 21`, `Node.js 24`, packaging `Docker image`, pushing to `Amazon ECR`, updating `ECS Fargate` and syncing `S3 + CloudFront` is 100% automated by GitHub's cloud server. Thanks to that, you are **not required** to install Docker, Java, Node.js or AWS CLI on your personal computer!
 
-### 3.1. The only tool required on your local machine
+###  3.1. The only tool you need on your personal device
 
-To complete the entire lab, you only need to prepare the following on your computer:
+To complete the lab, on your computer you only need to prepare:
 
-| Tool | Required? | Purpose in the Workshop | Official Download Link |
+| Tools | Required? | Intended use in Workshop | Official download link |
 |---|---|---|---|
-| **PostgreSQL Client (`DBeaver` or `pgAdmin 4`)** | **Required** | Connect to Amazon RDS PostgreSQL (in section `5.3.2`) to execute SQL scripts for schema initialization and seed data inside the `./database/*` directory. | [dbeaver.io/download](https://dbeaver.io/download/) / [pgadmin.org](https://www.pgadmin.org/download/) |
-| **Git, Docker, Java 21, Node.js** | *Optional (Not required)* | Only needed if you want to run or modify the source code locally on `localhost`. | [git-scm.com](https://git-scm.com/downloads) · [adoptium.net](https://adoptium.net/temurin/releases/?version=21) · [nodejs.org](https://nodejs.org/en/download) |
+| **PostgreSQL Client (`DBeaver` or `pgAdmin 4`)** | **Required** | Connect to Amazon RDS PostgreSQL (in chapter `5.3.2`) to run the SQL file to initialize the schema and sample data (seed) in the `./database/*` folder. | [dbeaver.io/download](https://dbeaver.io/download/) / [pgadmin.org](https://www.pgadmin.org/download/) |
+| **Git, Docker, Java 21, Node.js** | *Optional (Optional)* | Just install it if you want to test or edit the source code under your `localhost` machine. | [git-scm.com](https://git-scm.com/downloads) · [adoptium.net](https://adoptium.net/temurin/releases/?version=21) · [nodejs.org](https://nodejs.org/en/download) |
 
-### 3.2. Fork the Project F repository to your GitHub account
+###  3.2. Fork the Project F source code repository to your GitHub account
 
-Since you are not a collaborator on the upstream repository `kazetani-SE/Project-F`, you will not be able to edit **Settings → Secrets and variables** or configure **GitHub OIDC** pointing to the upstream repo. Simply perform the following steps directly in your browser:
+Because you are not on the list of contributors to the original `kazetani-SE/Project-F` repository, you will not be able to edit the **Settings → Secrets and variables** entry or configure **GitHub OIDC** to point to the original repository. You just need to operate directly on the browser by following these steps:
 
-1. Open your browser, go to the upstream repository [https://github.com/kazetani-SE/Project-F](https://github.com/kazetani-SE/Project-F), and click the **`Fork`** button in the top-right corner.
+1. Open the browser, go to the original source code repository [ https://github.com/kazetani-SE/Project-F](https://github.com/kazetani-SE/Project-F) and click the **`Fork`** button in the upper right corner of the screen.
 
-![Click the Fork button on the upstream Project F repository](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/06-github-fork-btn.jpg)
+![Click the Fork button on the original Project F source code repository page](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/06-github-fork-btn.jpg)
 
-2. On the **Create a new fork** screen, keep the repository name as `Project-F` and click the green **`Create fork`** button at the bottom right.
+2. At screen **Create a new fork**, keep the repository name `Project-F` and press the blue button **`Create fork`** in the lower right corner.
 
-![Click Create fork to clone the repository to your personal GitHub account](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/07-github-create-fork.png)
+![Click Create fork to create a copy of your personal GitHub account](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/07-github-create-fork.png)
 
-3. Once GitHub finishes creating your Fork at `https://github.com/<your-github-username>/Project-F`, click on the **`Actions`** tab in the top navigation bar.
+3. After GitHub has created the Fork at address `https://github.com/<github-username-cua-ban>/Project-F`, click on the **`Actions`** tab on the menu bar.
 
-![Select the Actions tab on your newly created Fork](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/08-github-fork-actions-tab.jpg)
+![Select the Actions tab on the newly created Fork](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/08-github-fork-actions-tab.jpg)
 
-4. Click the green **`I understand my workflows, go ahead and enable them`** button to enable GitHub Actions on your Fork.
+4. Click the blue **`I understand my workflows, go ahead and enable them`** button to enable the GitHub Actions feature on your Fork.
 
-![Click to enable GitHub Actions workflows on your Fork](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/09-github-enable-workflows.png)
+![Click the button to enable GitHub Actions workflows on the Fork version](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/09-github-enable-workflows.png)
 
-5. When the screen shows **`Actions Enabled`** along with the **`Deploy to AWS (S3/CloudFront & ECS Fargate)`** workflow on the left sidebar, your Fork is ready for automated CI/CD.
+5. When the screen shows **`Actions Enabled`** with workflow **`Deploy to AWS (S3/CloudFront & ECS Fargate)`** in the left column, your Fork is ready for automatic CI/CD flow.
 
-![Deploy to AWS workflow enabled on your Fork](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/10-github-actions-enabled.png)
+![The Deploy to AWS workflow interface has been enabled on the Fork version](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/10-github-actions-enabled.png)
 
-[Upstream Project F Source Repository](https://github.com/kazetani-SE/Project-F)
+[Original Project F source code repository ](https://github.com/kazetani-SE/Project-F)
 
-### 3.3. Tagging Convention and Test Data
+###  3.3. Tagging conventions (Tag) and test data
 
-1. **Tagging Convention**: When creating resources on the AWS Console in subsequent chapters, apply the following tag:
+1. **Tagging convention (Tag)**: When creating resources on the AWS Console in the following chapters, please fill in the tag:
    - **Key**: `Project`
    - **Value**: `ProjectF-Workshop`
-   *(With this tag, we can filter and cleanly delete all resources within minutes at the end of the lab).*
-2. **Test Data**: Prepare 1 small PDF file (under 5MB) and 2 personal email addresses so we can test uploading invoices to S3 and sending account credential emails via SES later on.
+   *(Thanks to this tag, at the end of the lab we can filter and delete resources in just a few minutes).*
+2. **Test data**: Prepare a small PDF file (under 5MB) and 2 personal email addresses so that we can later try the feature of uploading invoices to S3 and sending account-level emails via SES.
 
 ---
 
-## Step 4: Pre-Deployment Readiness Checklist
+## Step 4: Go through the Checklist before building the infrastructure
 
-Review this checklist quickly to ensure there are no blockers before provisioning infrastructure:
+Let's go through this table once to make sure we don't get stuck in the middle:
 
-| Check Location | Action Required | Completion Criteria |
+| Place of inspection | What you need to do | When is it achieved? |
 |---|---|---|
-| **IAM → Roles** | Verify or prepare 3 roles: **Deploy Role** (for GitHub OIDC on your Fork), **ECS Execution Role** (pull images, read SSM, write logs), and **ECS Task Role** (access S3, Cognito, SES, Bedrock). | You have saved the ARNs of these roles to enter into configuration files in later steps. |
-| **Service Quotas** | Check Fargate vCPU, ALB, and VPC limits in Singapore (`ap-southeast-1`). | Your account has enough quota to create 1 ALB and run 2 Fargate tasks concurrently during rolling updates. |
-| **Billing → Budgets** | Verify the `ProjectF-Monthly-Cap` budget created in Step 2. | The budget displays an **OK** status with your notification email address. |
-| **VPC & RDS** | Have your PostgreSQL client (`psql` / DBeaver) and the 2 initialization + seed SQL files in `./database/*` ready (section 5.3.2). | You can connect from your local machine to load the schema and sample data right after RDS finishes provisioning. |
-| **Amazon SES** | Go to **Amazon SES → Verified identities** in Singapore, click **`Create identity`** to verify your sender email and 1–2 recipient emails (if still in Sandbox mode). | Email statuses show green **Verified** so they are ready to receive password emails. |
-| **Amazon Bedrock** *(Sydney)* | Switch to the Sydney Region (`ap-southeast-2`), open **Model catalog**, and check the Inference Profile for Claude Haiku. | You have copied the Inference Profile ID (if AI access isn't enabled on your account yet, you can still complete the entire web application and core business workflows). |
+| **IAM → Roles** | Check or prepare 3 roles: **Deploy Role** (for GitHub OIDC on your Fork), **ECS Execution Role** (pull image, read SSM, write log) and **ECS Task Role** (call S3, Cognito, SES, Bedrock). | You have saved the ARN of the roles to fill in the configuration file in the next step. |
+| **Service Quotas** | View Fargate vCPU, ALB and VPC limits in Singapore. | The account still has enough limit to create 1 ALB and run 2 Fargate tasks in parallel when updating the version. |
+| **Billing → Budgets** | Check the Budget `ProjectF-Monthly-Cap` you just created in Step 2. | Budget displays the status **OK** with the email address to receive notifications. |
+| **VPC & RDS** | Prepare the PostgreSQL connection tool (`psql` / DBeaver) and 2 SQL initialization files + seed in the `./database/*` folder (chapter 5.3.2). | You can connect from your personal computer to load schema and sample data immediately after RDS has finished initializing. |
+| **Amazon SES** | Go to **Amazon SES → Verified identities** in Singapore, press **`Create identity`** to verify the sending email address and 1–2 received emails (if still in Sandbox mode). | The email status displays **Verified** in green to be ready to receive password emails. |
+| **Amazon Bedrock** *(Sydney)* | Switch to Region Sydney (`ap-southeast-2`), open **Model catalog** to check Claude Haiku's Inference Profile. | You can copy Inference Profile ID (if your account has not yet opened AI, you can still fully perform all web and business sections). |
 
 ---
 
-## Step 5: Connect GitHub OIDC to Your Fork and Configure Secrets & Variables
+## Step 5: Link GitHub OIDC with the Fork version and configure Secrets & Variables
 
-Because you **Forked** the repository to your personal account in Step 3.2, you have full control to connect your AWS account to your Fork `<your-github-username>/Project-F` via **GitHub OIDC** (without storing long-lived static access keys):
+Thanks to repoing **Fork** to your personal account in Step 3.2, you have full rights to link your AWS account with the `<github-username-cua-ban>/Project-F` Fork version via the **GitHub OIDC** standard (no need to save long-term static keys):
 
-### 5.1. Create GitHub OIDC Provider and IAM Deploy Role on AWS Console
+###  5.1. Create GitHub OIDC Provider and IAM Deploy Role on AWS Console
 
-1. In the **AWS Management Console** search bar, type **`IAM`** and open the **IAM** service.
+1. On the search bar **AWS Management Console**, type **`IAM`** and click open service **IAM**.
 
-![Search and open IAM service on AWS Console](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/11-iam-search.jpg)
+![Search and open the IAM service on the AWS Console](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/11-iam-search.jpg)
 
-2. In the left navigation menu (under *Access management*), select **`Identity providers`** → click **`Add provider`** in the top-right corner.
+2. In the left menu (under the *Access Management* group), select **`Identity providers`** → press the **`Add provider`** button in the upper right corner.
 
-![Select Identity providers and click Add provider](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/12-iam-identity-providers-add.png)
+![Select Identity providers and click the Add provider button](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/12-iam-identity-providers-add.png)
 
-3. On the **Add Identity provider** screen, under **Provider details**:
-   - **Provider type**: Select **`OpenID Connect`**.
-   - **Provider URL**: Enter `https://token.actions.githubusercontent.com`
-   - **Audience**: Enter `sts.amazonaws.com`
+3. At screen **Add Identity provider**, in section **Provider details**:
+   -  **Provider type**: Select **`OpenID Connect`**.
+   -  **Provider URL**: Enter `https://token.actions.githubusercontent.com`
+   -  **Audience**: Enter `sts.amazonaws.com`
 
-![Enter OpenID Connect Provider URL and Audience for GitHub Actions](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/13-iam-oidc-provider-details.png)
+![Fill in OpenID Connect Provider URL and Audience information for GitHub Actions](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/13-iam-oidc-provider-details.png)
 
 4. Scroll down to **Trusted identity propagation - *optional***:
-   - **Do not check** `Configure trusted identity propagation` *(this option is only for enterprise SSO systems such as Okta, Microsoft Entra ID, etc.)*.
-   - Click **`Add provider`** in the bottom-right corner.
+   - **Do not check** the `Configure trusted identity propagation` box *(this item is only for enterprise SSO systems such as Okta, Microsoft Entra ID...)*.
+   - Press the **`Add provider`** button in the lower right corner.
 
-![Leave Configure trusted identity propagation unchecked and click Add provider](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/14-iam-oidc-add-provider-btn.png)
+![Uncheck Configure trusted identity propagation and click the Add provider button](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/14-iam-oidc-add-provider-btn.png)
 
-5. Once created, the screen displays a green banner: **`token.actions.githubusercontent.com added`**.
+5. After successful creation, the screen displays the green message **`token.actions.githubusercontent.com added`**.
 
-![Successfully created Identity Provider token.actions.githubusercontent.com](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/15-iam-oidc-provider-added.png)
+![Initialization of Identity Provider token.actions.githubusercontent.com was successful](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/15-iam-oidc-provider-added.png)
 
-6. Next, in the left navigation menu of **IAM**, select **`Roles`** → click **`Create role`** in the top-right corner (or click **`Assign role`** directly on the green banner).
+6. Next, in the left menu of **IAM**, select **`Roles`** → press the **`Create role`** button in the upper right corner (or press the **`Assign role`** button right on the green notification bar).
 
-![Select Roles on the left menu and click Create role](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/16-iam-roles-create-btn.jpg)
+![Select Roles in the left menu and click the Create role button](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/16-iam-roles-create-btn.jpg)
 
-7. On the **Select trusted entity** screen:
-   - **Trusted entity type**: Select **`Web identity`**.
-   - Under **Web identity**:
-     - **Identity provider**: Select `token.actions.githubusercontent.com`.
-     - **Audience**: Select `sts.amazonaws.com`.
+7. At screen **Select trusted entity**:
+   -  **Trusted entity type**: Select **`Web identity`**.
+   - Under section **Web identity**:
+     -  **Identity provider**: Select `token.actions.githubusercontent.com`.
+     -  **Audience**: Select `sts.amazonaws.com`.
 
-![Select Web identity as Trusted entity type with token.actions.githubusercontent.com provider](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/17-iam-role-web-identity.jpg)
+![Select Trusted entity type as Web identity with provider token.actions.githubusercontent.com ](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/17-iam-role-web-identity.jpg)
 
-8. Scroll down within the same **Web identity** section and enter your Fork's repository details:
-   - **GitHub organization**: Enter **`<your-github-username>`** *(your personal GitHub username hosting your Fork—do NOT enter `kazetani-SE`)*.
-   - **GitHub repository - *optional***: Enter `Project-F`.
-   - **GitHub branch - *optional***: Enter `main` (or leave blank to allow all branches on your Fork) → click **`Next`**.
+8. Scroll down in the same **Web identity** box, fill in your Fork source code repository information:
+   -  **GitHub organization**: Fill in **`<github-username-cua-ban>`** *(which is the personal GitHub account name containing your Fork version, absolutely do not fill in `kazetani-SE`)*.
+   - ** GitHub repository - *optional***: Enter `Project-F`.
+   - ** GitHub branch - *optional***: Fill in `main` (or leave it blank to allow all branches on your Fork) → press the ** `Next` ** button.
 
-![Enter your GitHub username as organization, Project-F as repository, main as branch, and click Next](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/18-iam-role-github-repo-details.png)
+![Enter GitHub organization as your username, repository as Project-F, branch as main and click Next](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/18-iam-role-github-repo-details.png)
 
-9. On the **Add permissions** screen:
+9. At screen **Add permissions**:
    - In the **Permissions policies** search box, type `ProjectF-Workshop-Dev-Policy`.
-   - Check the box next to **`ProjectF-Workshop-Dev-Policy`** → click **`Next`** in the bottom-right corner.
+   - Check the box next to **`ProjectF-Workshop-Dev-Policy`** → press the **`Next`** button in the lower right corner.
 
-![Search and select ProjectF-Workshop-Dev-Policy then click Next](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/19-iam-role-add-permissions.png)
+![Find and select policy ProjectF-Workshop-Dev-Policy and click Next](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/19-iam-role-add-permissions.png)
 
-10. On the **Name, review, and create** screen:
-    - **Role name**: Enter `ProjectF-GitHubActions-DeployRole`
-    - Scroll down to the bottom of the page and click **`Create role`**.
+10. At screen **Name, review, and create**:
+    -  **Role name**: Enter `ProjectF-GitHubActions-DeployRole`
+    - Scroll down to the bottom of the page and press the **`Create role`** button.
 
-![Name the Role ProjectF-GitHubActions-DeployRole and click Create role](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/20-iam-role-name-review.png)
+![Name the Role ProjectF-GitHubActions-DeployRole and click Create role](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/20-iam-role-name-review.png)
 
-11. After the system displays **`Role ProjectF-GitHubActions-DeployRole created`**, click **`View role`** (or click `ProjectF-GitHubActions-DeployRole` in the list) and copy the Role's **ARN** (formatted as `arn:aws:iam::<ACCOUNT_ID>:role/ProjectF-GitHubActions-DeployRole`).
+11. After the system reports **`Role ProjectF-GitHubActions-DeployRole created`**, click the **`View role`** button (or click the name `ProjectF-GitHubActions-DeployRole` in the list) and copy the string **ARN** of the Role (in the form `arn:aws:iam::<ACCOUNT_ID>:role/ProjectF-GitHubActions-DeployRole`).
 
-![Successfully created ProjectF-GitHubActions-DeployRole and click to copy ARN](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/21-iam-role-created.png)
+![Successfully create Role ProjectF-GitHubActions-DeployRole and click to copy ARN ](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/21-iam-role-created.png)
 
-12. **Update Trust Policy using your GitHub Fork's `Immutable subject claim`** *(Required for newly created GitHub Forks)*:
-    - On your **GitHub Fork** page, go to **`Settings` → `Actions` → `OIDC`** and click the copy button next to **`Default subject claim prefix`** (formatted as `repo:<username>@<owner_id>/Project-F@<repo_id>`).
+12. **Update Trust Policy according to `Immutable subject claim` of Fork GitHub version** *(Required for new Forks on GitHub)*:
+    - On page GitHub **your Fork version**, go to **`Settings` → `Actions` → `OIDC`** and click the copy button in box **`Default subject claim prefix`** (formatted `repo:<username>@<owner_id>/Project-F@<repo_id>`).
 
-![Copy Default subject claim prefix in Settings -> Actions -> OIDC on your GitHub Fork](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/21a-github-oidc-subject-claim.png)
+![Copy Default subject claim prefix in Settings -> Actions -> OIDC on Fork GitHub ](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/21a-github-oidc-subject-claim.png)
 
-    - Return to the **`ProjectF-GitHubActions-DeployRole`** details page in AWS IAM → select the **`Trust relationships`** tab → click **`Edit trust policy`**.
-    - Change the `Condition` operator to **`StringLike`** and paste the copied string followed by `:*` at the end (keep the existing `Federated` ARN and `aud: sts.amazonaws.com` intact), then click **`Update policy`**:
+    - Return to the details page of Role **`ProjectF-GitHubActions-DeployRole`** on AWS IAM → select tab **`Trust relationships`** → click **`Edit trust policy`**.
+    - Edit the entry `Condition` to **`StringLike`** and paste the copied string with `:*` at the end (remember to keep `Federated` ARN and `aud: sts.amazonaws.com` intact), then press **`Update policy`**:
 
 ```json
 "Condition": {
@@ -307,30 +307,30 @@ Because you **Forked** the repository to your personal account in Step 3.2, you 
 }
 ```
 
-![Open Trust relationships tab of ProjectF-GitHubActions-DeployRole and click Edit trust policy](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/21b-iam-role-trust-relationships.png)
+![Open ProjectF-GitHubActions-DeployRole's Trust relationships tab and click Edit trust policy](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/21b-iam-role-trust-relationships.png)
 
-![Update Condition to StringLike with Default subject claim prefix and click Update policy](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/21c-iam-role-edit-trust-policy.png)
+![Update Condition to StringLike with Default subject claim prefix and click Update policy](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/21c-iam-role-edit-trust-policy.png)
 
-### 5.2. Configure Secrets and Variables on Your GitHub Fork
+### 5.2. Declare Secrets and Variables on your GitHub Fork
 
-Now open your GitHub Fork page (`https://github.com/<your-github-username>/Project-F`) and follow these steps:
+Now open your Fork GitHub page (`https://github.com/<github-username-cua-ban>/Project-F`) and follow these steps:
 
-1. In your Fork repository's top menu bar, click on the **`Settings`** tab.
+1. On the menu bar of the Fork version repository, click on the **`Settings`** tab.
 
-![Select Settings tab on your GitHub Fork page](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/22-github-settings-tab.png)
+![Select the Settings tab on the GitHub Fork page](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/22-github-settings-tab.png)
 
-2. In the left sidebar, expand **`Secrets and variables`** → select **`Actions`**, then under the **`Secrets`** tab click the green **`New repository secret`** button.
+2. In the left menu column, expand **`Secrets and variables`** → select **`Actions`**, then on the **`Secrets`** tab click the green button **`New repository secret`**.
 
-![Select Secrets and variables -> Actions and click New repository secret](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/23-github-secrets-and-variables-actions.png)
+![Select Secrets and variables -> Actions and click New repository secret](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/23-github-secrets-and-variables-actions.png)
 
-3. On the **New secret** screen:
-   - **Name**: Enter `AWS_ROLE_ARN`
-   - **Secret**: Paste the ARN of `ProjectF-GitHubActions-DeployRole` (`arn:aws:iam::<ACCOUNT_ID>:role/ProjectF-GitHubActions-DeployRole`) that you copied in Step 5.1 → click **`Add secret`**.
+3. At screen **New secret**:
+   -  **Name**: Enter `AWS_ROLE_ARN`
+   -  **Secret**: Paste ARN of the role `ProjectF-GitHubActions-DeployRole` (`arn:aws:iam::<ACCOUNT_ID>:role/ProjectF-GitHubActions-DeployRole`) you just copied in section 5.1 → press **`Add secret`**.
 
-![Enter AWS_ROLE_ARN as Name, paste the Deploy Role ARN, and click Add secret](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/24-github-new-secret-aws-role-arn.png)
+![Enter Name as AWS_ROLE_ARN, paste ARN of Deploy Role and click Add secret](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/24-github-new-secret-aws-role-arn.png)
 
-4. Once added, `AWS_ROLE_ARN` will appear under **Repository secrets**.
+4. Once added, `AWS_ROLE_ARN` will appear in the **Repository secrets** list.
 
-![Confirm secret AWS_ROLE_ARN is saved in Repository secrets](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/25-github-secret-aws-role-arn-added.png)
+![Confirm secret AWS_ROLE_ARN has been saved in Repository secrets](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequiste/25-github-secret-aws-role-arn-added.png)
 
-*(Quick note: Our CI/CD workflow downloads the existing ECS Task Definition to attach the newly built image, so you only need to register the initial revision of the Task Definition in section 5.4.3—after that, GitHub Actions on your Fork will handle all subsequent updates automatically!)*
+*(Small note: Our Workflow CI/CD will download the existing Task Definition on ECS to attach the new image, so you only need to register the first revision of the Task Definition in chapter 5.4.3 and the next GitHub Actions on your Fork version will automatically update!).*
