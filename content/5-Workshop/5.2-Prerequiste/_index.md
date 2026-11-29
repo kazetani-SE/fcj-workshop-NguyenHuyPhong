@@ -133,28 +133,28 @@ Next, create a budget alert to monitor your costs throughout the workshop:
 
 1. In the top search bar of the **AWS Management Console**, type **`budgets`** and select **`Budgets`** (or **Billing and Cost Management**).
 
-![Search for Budgets in the AWS Console search bar](../../../static/images/5-Workshop/5.2-Prerequisite/01-budget-search.jpg)
+![Search for Budgets in the AWS Console search bar](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/01-budget-search.jpg)
 
 2. On the **Budgets** page, click **`Create budget`** in the top-right corner.
 
-![Click Create budget](../../../static/images/5-Workshop/5.2-Prerequisite/02-budget-create-btn.png)
+![Click Create budget](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/02-budget-create-btn.png)
 
 3. Under **Budget setup**:
 - Select **`Use a template (simplified)`**.
   - Under **Templates**, select **`Monthly cost budget`**.
 
-![Select the Monthly cost budget template](../../../static/images/5-Workshop/5.2-Prerequisite/03-budget-setup.jpg)
+![Select the Monthly cost budget template](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/03-budget-setup.jpg)
 
 4. Under **Monthly cost budget - Template**, fill in the fields:
 - **Budget name**: Enter `ProjectF-Monthly-Cap`
   - **Enter your budgeted amount ($)**: Enter `77.00` (or your preferred monthly budget limit, aligned with the estimated On-Demand cost of `~$74.09/month`).
   - **Email recipients**: Enter your email address (for example, `event.fcode.sys@gmail.com`) to receive automatic alerts when actual spend reaches 85%, 100%, or is forecasted to exceed 100%.
 
-![Enter details for the ProjectF-Monthly-Cap budget](../../../static/images/5-Workshop/5.2-Prerequisite/04-budget-details.png)
+![Enter details for the ProjectF-Monthly-Cap budget](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/04-budget-details.png)
 
 5. Scroll down and click **`Create budget`** in the bottom-right corner to finish. Once created, the console displays the green confirmation banner **`Your budget ProjectF-Monthly-Cap has been created successfully`** with status **`Healthy / OK`**.
 
-![ProjectF-Monthly-Cap budget alert created successfully](../../../static/images/5-Workshop/5.2-Prerequisite/05-budget-created.png)
+![ProjectF-Monthly-Cap budget alert created successfully](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/05-budget-created.png)
 
 ---
 
@@ -177,23 +177,23 @@ Because you are not in the Contributors list of the upstream repository `kazetan
 
 1. Open your browser, go to the upstream repository [https://github.com/kazetani-SE/Project-F](https://github.com/kazetani-SE/Project-F), and click **`Fork`** in the top-right corner.
 
-![Click Fork on the upstream Project F repository page](../../../static/images/5-Workshop/5.2-Prerequisite/06-github-fork-btn.jpg)
+![Click Fork on the upstream Project F repository page](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/06-github-fork-btn.jpg)
 
 2. On the **Create a new fork** screen, keep the repository name as `Project-F` and click the green **`Create fork`** button in the bottom-right corner.
 
-![Click Create fork to create a copy under your personal GitHub account](../../../static/images/5-Workshop/5.2-Prerequisite/07-github-create-fork.png)
+![Click Create fork to create a copy under your personal GitHub account](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/07-github-create-fork.png)
 
 3. Once GitHub creates your fork at `https://github.com/<your-github-username>/Project-F`, click the **`Actions`** tab on the top navigation bar.
 
-![Select the Actions tab on your newly created fork](../../../static/images/5-Workshop/5.2-Prerequisite/08-github-fork-actions-tab.jpg)
+![Select the Actions tab on your newly created fork](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/08-github-fork-actions-tab.jpg)
 
 4. Click the green **`I understand my workflows, go ahead and enable them`** button to enable GitHub Actions on your fork.
 
-![Click the button to enable GitHub Actions workflows on your fork](../../../static/images/5-Workshop/5.2-Prerequisite/09-github-enable-workflows.png)
+![Click the button to enable GitHub Actions workflows on your fork](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/09-github-enable-workflows.png)
 
 5. When the screen displays **`Actions Enabled`** along with the **`Deploy to AWS (S3/CloudFront & ECS Fargate)`** workflow on the left sidebar, your fork is ready for automated CI/CD.
 
-![Deploy to AWS workflow enabled on your fork](../../../static/images/5-Workshop/5.2-Prerequisite/10-github-actions-enabled.png)
+![Deploy to AWS workflow enabled on your fork](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/10-github-actions-enabled.png)
 
 [Upstream Project F source repository](https://github.com/kazetani-SE/Project-F)
 
@@ -230,32 +230,32 @@ Because you **forked** the repository to your personal account in Step 3.2, you 
 
 1. In the **AWS Management Console** search bar, type **`IAM`** and open **IAM**.
 
-![Search for and open the IAM service in the AWS Console](../../../static/images/5-Workshop/5.2-Prerequisite/11-iam-search.jpg)
+![Search for and open the IAM service in the AWS Console](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/11-iam-search.jpg)
 
 2. In the left navigation menu (under *Access Management*), select **`Identity providers`** → click **`Add provider`** in the top-right corner.
 
-![Select Identity providers and click Add provider](../../../static/images/5-Workshop/5.2-Prerequisite/12-iam-identity-providers-add.png)
+![Select Identity providers and click Add provider](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/12-iam-identity-providers-add.png)
 
 3. On the **Add Identity provider** screen, under **Provider details**:
 - **Provider type**: Select **`OpenID Connect`**.
   - **Provider URL**: Enter `https://token.actions.githubusercontent.com`
   - **Audience**: Enter `sts.amazonaws.com`
 
-![Enter OpenID Connect Provider URL and Audience for GitHub Actions](../../../static/images/5-Workshop/5.2-Prerequisite/13-iam-oidc-provider-details.png)
+![Enter OpenID Connect Provider URL and Audience for GitHub Actions](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/13-iam-oidc-provider-details.png)
 
 4. Scroll down to **Trusted identity propagation - *optional***:
 - **Do not check** `Configure trusted identity propagation` *(this option is only for enterprise SSO systems such as Okta or Microsoft Entra ID)*.
   - Click **`Add provider`** in the bottom-right corner.
 
-![Leave Configure trusted identity propagation unchecked and click Add provider](../../../static/images/5-Workshop/5.2-Prerequisite/14-iam-oidc-add-provider-btn.png)
+![Leave Configure trusted identity propagation unchecked and click Add provider](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/14-iam-oidc-add-provider-btn.png)
 
 5. Once created, the screen displays the green confirmation **`token.actions.githubusercontent.com added`**.
 
-![Identity Provider token.actions.githubusercontent.com added successfully](../../../static/images/5-Workshop/5.2-Prerequisite/15-iam-oidc-provider-added.png)
+![Identity Provider token.actions.githubusercontent.com added successfully](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/15-iam-oidc-provider-added.png)
 
 6. Next, in the left navigation menu of **IAM**, select **`Roles`** → click **`Create role`** in the top-right corner (or click **`Assign role`** directly on the green banner).
 
-![Select Roles in the left menu and click Create role](../../../static/images/5-Workshop/5.2-Prerequisite/16-iam-roles-create-btn.jpg)
+![Select Roles in the left menu and click Create role](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/16-iam-roles-create-btn.jpg)
 
 7. On the **Select trusted entity** screen:
 - **Trusted entity type**: Select **`Web identity`**.
@@ -263,30 +263,30 @@ Because you **forked** the repository to your personal account in Step 3.2, you 
     - **Identity provider**: Select `token.actions.githubusercontent.com`.
     - **Audience**: Select `sts.amazonaws.com`.
 
-![Select Web identity as the trusted entity type with provider token.actions.githubusercontent.com](../../../static/images/5-Workshop/5.2-Prerequisite/17-iam-role-web-identity.jpg)
+![Select Web identity as the trusted entity type with provider token.actions.githubusercontent.com](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/17-iam-role-web-identity.jpg)
 
 8. Scroll down within the **Web identity** section and enter your fork details:
 - **GitHub organization**: Enter **`<your-github-username>`** *(your personal GitHub account username holding your fork—do not enter `kazetani-SE`)*.
   - **GitHub repository - *optional***: Enter `Project-F`.
   - **GitHub branch - *optional***: Enter `main` (or leave blank to allow any branch on your fork) → click **`Next`**.
 
-![Enter your GitHub username as organization, Project-F as repository, main as branch, and click Next](../../../static/images/5-Workshop/5.2-Prerequisite/18-iam-role-github-repo-details.png)
+![Enter your GitHub username as organization, Project-F as repository, main as branch, and click Next](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/18-iam-role-github-repo-details.png)
 
 9. On the **Add permissions** screen:
 - In the **Permissions policies** search box, type `ProjectF-Workshop-Dev-Policy`.
   - Check the box next to **`ProjectF-Workshop-Dev-Policy`** → click **`Next`** in the bottom-right corner.
 
-![Search for and select ProjectF-Workshop-Dev-Policy and click Next](../../../static/images/5-Workshop/5.2-Prerequisite/19-iam-role-add-permissions.png)
+![Search for and select ProjectF-Workshop-Dev-Policy and click Next](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/19-iam-role-add-permissions.png)
 
 10. On the **Name, review, and create** screen:
 - **Role name**: Enter `ProjectF-GitHubActions-DeployRole`
   - Scroll down and click **`Create role`**.
 
-![Name the role ProjectF-GitHubActions-DeployRole and click Create role](../../../static/images/5-Workshop/5.2-Prerequisite/20-iam-role-name-review.png)
+![Name the role ProjectF-GitHubActions-DeployRole and click Create role](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/20-iam-role-name-review.png)
 
 11. After seeing **`Role ProjectF-GitHubActions-DeployRole created`**, click **`View role`** (or click `ProjectF-GitHubActions-DeployRole` in the list) and copy the Role **ARN** (formatted as `arn:aws:iam::<ACCOUNT_ID>:role/ProjectF-GitHubActions-DeployRole`).
 
-![ProjectF-GitHubActions-DeployRole created; open it to copy the ARN](../../../static/images/5-Workshop/5.2-Prerequisite/21-iam-role-created.png)
+![ProjectF-GitHubActions-DeployRole created; open it to copy the ARN](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/21-iam-role-created.png)
 
 ### 5.2. Configure Secrets and Variables on Your GitHub Fork
 
@@ -294,20 +294,20 @@ Now open your forked GitHub repository (`https://github.com/<your-github-usernam
 
 1. On the top navigation bar of your forked repository, click the **`Settings`** tab.
 
-![Select the Settings tab on your GitHub fork](../../../static/images/5-Workshop/5.2-Prerequisite/22-github-settings-tab.png)
+![Select the Settings tab on your GitHub fork](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/22-github-settings-tab.png)
 
 2. In the left sidebar, expand **`Secrets and variables`** → select **`Actions`**, then on the **`Secrets`** tab click the green **`New repository secret`** button.
 
-![Go to Secrets and variables -> Actions and click New repository secret](../../../static/images/5-Workshop/5.2-Prerequisite/23-github-secrets-and-variables-actions.png)
+![Go to Secrets and variables -> Actions and click New repository secret](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/23-github-secrets-and-variables-actions.png)
 
 3. On the **New secret** screen:
 - **Name**: Enter `AWS_ROLE_ARN`
   - **Secret**: Paste the ARN of `ProjectF-GitHubActions-DeployRole` (`arn:aws:iam::<ACCOUNT_ID>:role/ProjectF-GitHubActions-DeployRole`) copied in Step 5.1 → click **`Add secret`**.
 
-![Enter AWS_ROLE_ARN as Name, paste the Deploy Role ARN, and click Add secret](../../../static/images/5-Workshop/5.2-Prerequisite/24-github-new-secret-aws-role-arn.png)
+![Enter AWS_ROLE_ARN as Name, paste the Deploy Role ARN, and click Add secret](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/24-github-new-secret-aws-role-arn.png)
 
 4. Once added, `AWS_ROLE_ARN` appears in the **Repository secrets** list.
 
-![Confirm AWS_ROLE_ARN is saved in Repository secrets](../../../static/images/5-Workshop/5.2-Prerequisite/25-github-secret-aws-role-arn-added.png)
+![Confirm AWS_ROLE_ARN is saved in Repository secrets](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/25-github-secret-aws-role-arn-added.png)
 
 *(Small note: Our CI/CD workflow fetches the existing Task Definition from ECS to attach the new image, so you only need to register the initial revision of the Task Definition in Section 5.4.3, and GitHub Actions on your fork will automatically update it on subsequent runs!)*
