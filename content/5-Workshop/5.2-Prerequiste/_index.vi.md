@@ -140,15 +140,15 @@ Tiếp theo, chúng ta sẽ tạo một ngân sách cảnh báo để kiểm so�
 ![Bấm nút Create budget](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/02-budget-create-btn.png)
 
 3. Tại mục **Budget setup**:
-   - Chọn ô **`Use a template (simplified)`**.
-   - Dưới mục **Templates**, chọn **`Monthly cost budget`**.
+- Chọn ô **`Use a template (simplified)`**.
+  - Dưới mục **Templates**, chọn **`Monthly cost budget`**.
 
 ![Chọn mẫu Monthly cost budget](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/03-budget-setup.jpg)
 
 4. Tại mục **Monthly cost budget - Template**, bạn điền lần lượt các ô:
-   - **Budget name**: Điền `ProjectF-Monthly-Cap`
-   - **Enter your budgeted amount ($)**: Điền `77.00` (hoặc hạn mức ngân sách tháng bạn mong muốn, khớp với ngưỡng dự toán On-Demand `~$74.09/tháng`).
-   - **Email recipients**: Điền địa chỉ email của bạn (ví dụ: `event.fcode.sys@gmail.com`) để nhận cảnh báo tự động khi chi phí thực tế chạm mốc 85%, 100% hoặc dự báo vượt 100%.
+- **Budget name**: Điền `ProjectF-Monthly-Cap`
+  - **Enter your budgeted amount ($)**: Điền `77.00` (hoặc hạn mức ngân sách tháng bạn mong muốn, khớp với ngưỡng dự toán On-Demand `~$74.09/tháng`).
+  - **Email recipients**: Điền địa chỉ email của bạn (ví dụ: `event.fcode.sys@gmail.com`) để nhận cảnh báo tự động khi chi phí thực tế chạm mốc 85%, 100% hoặc dự báo vượt 100%.
 
 ![Điền thông tin chi tiết cho ngân sách ProjectF-Monthly-Cap](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/04-budget-details.png)
 
@@ -200,8 +200,8 @@ Vì bạn không nằm trong danh sách cộng tác viên (Contributors) của r
 ### 3.3. Quy ước gắn thẻ (Tag) và dữ liệu thử nghiệm
 
 1. **Quy ước gắn thẻ (Tag)**: Khi tạo các tài nguyên trên AWS Console ở những chương sau, bạn hãy điền tag:
-   - **Key**: `Project`
-   - **Value**: `ProjectF-Workshop`
+  - **Key**: `Project`
+  - **Value**: `ProjectF-Workshop`
    *(Nhờ tag này, lúc kết thúc bài lab chúng ta có thể lọc và xóa sạch tài nguyên chỉ trong vài phút).*
 2. **Dữ liệu thử nghiệm**: Chuẩn bị sẵn 1 file PDF nhỏ (dưới 5MB) và 2 địa chỉ email cá nhân để lát nữa chúng ta thử tính năng tải hóa đơn lên S3 và gửi mail cấp tài khoản qua SES.
 
@@ -237,15 +237,15 @@ Nhờ đã **Fork** repo về tài khoản cá nhân ở Bước 3.2, bạn có 
 ![Chọn Identity providers và bấm nút Add provider](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/12-iam-identity-providers-add.png)
 
 3. Tại màn hình **Add Identity provider**, trong mục **Provider details**:
-   - **Provider type**: Chọn **`OpenID Connect`**.
-   - **Provider URL**: Điền `https://token.actions.githubusercontent.com`
-   - **Audience**: Điền `sts.amazonaws.com`
+- **Provider type**: Chọn **`OpenID Connect`**.
+  - **Provider URL**: Điền `https://token.actions.githubusercontent.com`
+  - **Audience**: Điền `sts.amazonaws.com`
 
 ![Điền thông tin OpenID Connect Provider URL và Audience cho GitHub Actions](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/13-iam-oidc-provider-details.png)
 
 4. Kéo xuống mục **Trusted identity propagation - *optional***:
-   - **Không tích** ô `Configure trusted identity propagation` *(mục này chỉ dành cho các hệ thống SSO doanh nghiệp như Okta, Microsoft Entra ID...)*.
-   - Bấm nút **`Add provider`** ở góc dưới bên phải.
+- **Không tích** ô `Configure trusted identity propagation` *(mục này chỉ dành cho các hệ thống SSO doanh nghiệp như Okta, Microsoft Entra ID...)*.
+  - Bấm nút **`Add provider`** ở góc dưới bên phải.
 
 ![Bỏ tích Configure trusted identity propagation và bấm nút Add provider](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/14-iam-oidc-add-provider-btn.png)
 
@@ -258,35 +258,58 @@ Nhờ đã **Fork** repo về tài khoản cá nhân ở Bước 3.2, bạn có 
 ![Chọn Roles ở menu bên trái và bấm nút Create role](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/16-iam-roles-create-btn.jpg)
 
 7. Tại màn hình **Select trusted entity**:
-   - **Trusted entity type**: Chọn **`Web identity`**.
-   - Dưới mục **Web identity**:
-     - **Identity provider**: Chọn `token.actions.githubusercontent.com`.
-     - **Audience**: Chọn `sts.amazonaws.com`.
+- **Trusted entity type**: Chọn **`Web identity`**.
+  - Dưới mục **Web identity**:
+    - **Identity provider**: Chọn `token.actions.githubusercontent.com`.
+    - **Audience**: Chọn `sts.amazonaws.com`.
 
 ![Chọn Trusted entity type là Web identity với provider token.actions.githubusercontent.com](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/17-iam-role-web-identity.jpg)
 
 8. Kéo xuống bên dưới trong cùng khung **Web identity**, bạn điền thông tin kho mã nguồn bản Fork của bạn:
-   - **GitHub organization**: Điền **`<github-username-cua-ban>`** *(chính là tên tài khoản GitHub cá nhân đang chứa bản Fork của bạn, tuyệt đối không điền `kazetani-SE`)*.
-   - **GitHub repository - *optional***: Điền `Project-F`.
-   - **GitHub branch - *optional***: Điền `main` (hoặc để trống để cho phép mọi nhánh trên bản Fork của bạn) → bấm nút **`Next`**.
+- **GitHub organization**: Điền **`<github-username-cua-ban>`** *(chính là tên tài khoản GitHub cá nhân đang chứa bản Fork của bạn, tuyệt đối không điền `kazetani-SE`)*.
+  - **GitHub repository - *optional***: Điền `Project-F`.
+  - **GitHub branch - *optional***: Điền `main` (hoặc để trống để cho phép mọi nhánh trên bản Fork của bạn) → bấm nút **`Next`**.
 
 ![Điền GitHub organization là username của bạn, repository là Project-F, branch là main và bấm Next](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/18-iam-role-github-repo-details.png)
 
 9. Tại màn hình **Add permissions**:
-   - Trong ô tìm kiếm **Permissions policies**, bạn gõ `ProjectF-Workshop-Dev-Policy`.
-   - Tích chọn vào ô vuông bên cạnh **`ProjectF-Workshop-Dev-Policy`** → bấm nút **`Next`** ở góc dưới bên phải.
+- Trong ô tìm kiếm **Permissions policies**, bạn gõ `ProjectF-Workshop-Dev-Policy`.
+  - Tích chọn vào ô vuông bên cạnh **`ProjectF-Workshop-Dev-Policy`** → bấm nút **`Next`** ở góc dưới bên phải.
 
 ![Tìm và tích chọn policy ProjectF-Workshop-Dev-Policy rồi bấm Next](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/19-iam-role-add-permissions.png)
 
 10. Tại màn hình **Name, review, and create**:
-    - **Role name**: Điền `ProjectF-GitHubActions-DeployRole`
-    - Kéo xuống cuối trang và bấm nút **`Create role`**.
+- **Role name**: Điền `ProjectF-GitHubActions-DeployRole`
+  - Kéo xuống cuối trang và bấm nút **`Create role`**.
 
 ![Đặt tên Role là ProjectF-GitHubActions-DeployRole và bấm Create role](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/20-iam-role-name-review.png)
 
 11. Sau khi hệ thống báo **`Role ProjectF-GitHubActions-DeployRole created`**, bạn bấm vào nút **`View role`** (hoặc bấm vào tên `ProjectF-GitHubActions-DeployRole` trong danh sách) và copy lại chuỗi **ARN** của Role (có dạng `arn:aws:iam::<ACCOUNT_ID>:role/ProjectF-GitHubActions-DeployRole`).
 
 ![Tạo thành công Role ProjectF-GitHubActions-DeployRole và bấm vào để copy ARN](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/21-iam-role-created.png)
+
+12. **Cập nhật Trust Policy theo `Immutable subject claim` của bản Fork GitHub** *(Bắt buộc với các bản Fork mới trên GitHub)*:
+- Trên trang GitHub **bản Fork của bạn**, vào **`Settings` → `Actions` → `OIDC`** và bấm nút copy ở ô **`Default subject claim prefix`** (có dạng `repo:<username>@<owner_id>/Project-F@<repo_id>`).
+
+![Copy Default subject claim prefix trong Settings -> Actions -> OIDC trên bản Fork GitHub](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/21a-github-oidc-subject-claim.png)
+
+- Quay lại trang chi tiết Role **`ProjectF-GitHubActions-DeployRole`** trên AWS IAM → chọn tab **`Trust relationships`** → bấm **`Edit trust policy`**.
+- Sửa mục `Condition` sang **`StringLike`** và dán chuỗi vừa copy kèm `:*` ở cuối (nhớ giữ nguyên `Federated` ARN và `aud: sts.amazonaws.com`), rồi bấm **`Update policy`**:
+
+```json
+"Condition": {
+    "StringEquals": {
+        "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+    },
+    "StringLike": {
+        "token.actions.githubusercontent.com:sub": "<DEFAULT_SUBJECT_CLAIM_PREFIX>:*"
+    }
+}
+```
+
+![Mở tab Trust relationships của ProjectF-GitHubActions-DeployRole và bấm Edit trust policy](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/21b-iam-role-trust-relationships.png)
+
+![Cập nhật Condition sang StringLike với Default subject claim prefix và bấm Update policy](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/21c-iam-role-edit-trust-policy.png)
 
 ### 5.2. Khai báo Secrets và Variables trên bản Fork GitHub của bạn
 
@@ -301,8 +324,8 @@ Bây giờ bạn mở trang GitHub bản Fork của bạn (`https://github.com/<
 ![Chọn Secrets and variables -> Actions và bấm New repository secret](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/23-github-secrets-and-variables-actions.png)
 
 3. Tại màn hình **New secret**:
-   - **Name**: Điền `AWS_ROLE_ARN`
-   - **Secret**: Dán ARN của role `ProjectF-GitHubActions-DeployRole` (`arn:aws:iam::<ACCOUNT_ID>:role/ProjectF-GitHubActions-DeployRole`) bạn vừa copy ở mục 5.1 vào → bấm **`Add secret`**.
+- **Name**: Điền `AWS_ROLE_ARN`
+  - **Secret**: Dán ARN của role `ProjectF-GitHubActions-DeployRole` (`arn:aws:iam::<ACCOUNT_ID>:role/ProjectF-GitHubActions-DeployRole`) bạn vừa copy ở mục 5.1 vào → bấm **`Add secret`**.
 
 ![Điền Name là AWS_ROLE_ARN, dán ARN của Deploy Role và bấm Add secret](/fcj-workshop-NguyenHuyPhong/images/5-Workshop/5.2-Prerequisite/24-github-new-secret-aws-role-arn.png)
 
