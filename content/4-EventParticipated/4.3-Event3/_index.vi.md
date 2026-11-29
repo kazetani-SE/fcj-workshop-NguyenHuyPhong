@@ -20,6 +20,7 @@ Sự kiện **Cloud Mastery** tập trung đi sâu vào kiến trúc kỹ thuậ
 | **Ngày tổ chức** | Thứ Tư, ngày 14/10/2026 |
 | **Thời gian** | 09:00 – 17:00 (UTC+7) |
 | **Địa điểm** | Tầng 26, Tòa nhà Bitexco Financial Tower, TP. Hồ Chí Minh |
+| **Diễn giả** | Phúc Khang, Lâm Anh, Khương Huỳnh, Bảo Nguyên, Khang Dương |
 | **Vai trò tham gia** | Người tham dự |
 
 ---

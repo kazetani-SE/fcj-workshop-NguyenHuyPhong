@@ -20,6 +20,7 @@ The **Cloud Mastery** event delved into technical architectures and best practic
 | **Date** | Wednesday, October 14, 2026 |
 | **Time** | 09:00 – 17:00 (UTC+7) |
 | **Location** | Floor 26, Bitexco Financial Tower, Ho Chi Minh City |
+| **Speakers** | Phuc Khang, Lam Anh, Khuong Huynh, Bao Nguyen, Khang Duong |
 | **Role** | Attendee |
 
 ---
