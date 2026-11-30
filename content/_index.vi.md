@@ -25,7 +25,7 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 14/09/2026 đến ngày 14/12/2026
 
-![Ảnh đại diện của bạn](/fcj-workshop-NguyenHuyPhong/images/avatar.png)
+![Ảnh đại diện của bạn](https://drive.google.com/file/d/1cLXcb0aiSICd3DQIhgi2TV5cbUUOIpoS/view?usp=drive_link)
 
 ### Nội dung báo cáo
 
